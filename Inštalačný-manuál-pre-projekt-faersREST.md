@@ -38,7 +38,7 @@ v príkaze "dataSource.setPassword("0000");" parameter 0000 na svoje vlastné he
 Po vykonaní všetkých bodov si môžeme overiť, či aplikácia funguje tým, že do prehliadača dáme 
 "localhost:8080/faersREST/". Mala by sa načítať stránka s textom "Application faersREST is working!".
 
-Je možné si to overiť funkčnosť requestov REST služieb napr.cez Postman-a, alebo aj normálne v prehliadači .
+Je možné si overiť funkčnosť requestov REST služieb napr.cez Postman-a, alebo aj normálne v prehliadači .
 
 Requesty majú tvar:
 - pre nájdenie názvu lieku podľa časti názvu lieku: 
