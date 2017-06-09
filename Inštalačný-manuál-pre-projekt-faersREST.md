@@ -16,6 +16,13 @@ Postup:
 
 1.Stiahnúť si tento Maven projekt.
 
+2.V priečinku projektu nájdeme súbor DaoFactory.java, otvoríme ho a prepíšeme v metódach:
+ - getPostgresBrandNameDao()
+ - getPostgresSubstanceNameDao()
+ - getPostgresManufacturerNameDao()
+ - getPostgresSideEffectsDao()
+v príkaze "dataSource.setPassword("0000");" parameter 0000 na svoje vlastné heslo do databázy.
+
 2.Otvoriť príkazový riadok v priečinku projektu a použiť príkaz: mvn package
 
 3.V priečinku target nájdite súbor faersREST.war a skopírujte ho do webapps 
