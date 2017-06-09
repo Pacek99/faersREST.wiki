@@ -24,14 +24,14 @@ Postup:
 
 v príkaze "dataSource.setPassword("0000");" parameter 0000 na svoje vlastné heslo do databázy.
 
-2.Otvoriť príkazový riadok v priečinku projektu a použiť príkaz: mvn package
+3.Otvoriť príkazový riadok v priečinku projektu a použiť príkaz: mvn package
 
-3.V priečinku target nájdite súbor faersREST.war a skopírujte ho do webapps 
+4.V priečinku target nájdite súbor faersREST.war a presuňte ho do webapps 
   priečinku v adresári Vášho Apache Tomcat servera. 
 
-4.Otvoriť príkazový riadok v priečinku /bin v adresári Vášho Apache Tomcat servera.
+5.Otvoriť príkazový riadok v priečinku /bin v adresári Vášho Apache Tomcat servera.
 
-5.V príkazovom riadku zapnúť Apache Tomcat. Napr. vo Windowse príkazom:
+6.V príkazovom riadku zapnúť Apache Tomcat. Napr. vo Windowse príkazom:
   catalina.bat start  
 
 
