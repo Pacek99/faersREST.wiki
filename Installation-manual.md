@@ -14,18 +14,30 @@ link to his project: https://github.com/mohnanskygabriel/faersDb
 
 Steps:
 
-1.Download and Build this Maven project.
+1.Download this Maven project.
 
-2.In the target folder, find the faersREST.war file and copy it into webapps
+2.In project directory find file DaoFactory.java, open it and in methods:
+ - getPostgresBrandNameDao()
+ - getPostgresSubstanceNameDao()
+ - getPostgresManufacturerNameDao()
+ - getPostgresSideEffectsDao()
+
+rewrite command "dataSource.setPassword("0000");" by changing parameter 0000 to your personal password to database.
+
+3.Open the command line in the project directory and use command: mvn package
+
+4.In the target folder, find the faersREST.war file and move it into webapps
   folder in your Apache Tomcat server directory.
 
-3.Open the command line in the <Tomcat Root>/bin directory of your Apache Tomcat server.
+5.Open the command line in the <Tomcat Root>/bin directory of your Apache Tomcat server.
 
-4.Start Apache Tomcat via Command Line. E.g. in Windows with command:
+6.Start Apache Tomcat via Command Line. E.g. in Windows with command:
   catalina.bat start  
 
-After executing all steps, the app should run and work in the browser.
-You can verify the functionality of REST service requests via Postman.
+After executing all steps we can verify if the app is working by entering "localhost:8080/faersREST/" to browser. 
+It should display page with information text "Application faersREST is working!". 
+
+You can verify the functionality of REST service requests via Postman or normally in browser.
 
 Syntax of requests:
 - to find brand name by part of the name of the drug: 
