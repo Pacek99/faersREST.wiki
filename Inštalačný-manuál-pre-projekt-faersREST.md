@@ -21,6 +21,7 @@ Postup:
  - getPostgresSubstanceNameDao()
  - getPostgresManufacturerNameDao()
  - getPostgresSideEffectsDao()
+
 v príkaze "dataSource.setPassword("0000");" parameter 0000 na svoje vlastné heslo do databázy.
 
 2.Otvoriť príkazový riadok v priečinku projektu a použiť príkaz: mvn package
