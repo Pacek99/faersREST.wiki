@@ -16,13 +16,7 @@ Steps:
 
 1.Download this Maven project.
 
-2.In project directory find file DaoFactory.java, open it and in methods:
- - getPostgresBrandNameDao()
- - getPostgresSubstanceNameDao()
- - getPostgresManufacturerNameDao()
- - getPostgresSideEffectsDao()
-
-rewrite command "dataSource.setPassword("0000");" by changing parameter 0000 to your personal password to database.
+2.In project directory find file DaoFactory.java, open it and in the class constructor rewrite absolute path to file config.txt to your actual absolute path. Then in project directory find file config.txt, open it and in the first line rewrite "sql" to your actual password to database and save file.
 
 3.Open the command line in the project directory and use command: mvn package
 
@@ -40,11 +34,30 @@ It should display page with information text "Application faersREST is working!"
 You can verify the functionality of REST service requests via Postman or normally in browser.
 
 Syntax of requests:
-- to find brand name by part of the name of the drug: 
+- to find brand name by part of the name of the drug: GET
   http://localhost:8080/faersREST/webapi/brandnames/DRUG_NAME
-- to find brand name by part of the name of active substance name of the drug: 
+- to find brand name by part of the name of active substance name of the drug: GET
   http://localhost:8080/faersREST/webapi/substancename/SUBSTANCE_NAME
-- to find brand name by part of the manufacturer name of the drug: 
+- to find brand name by part of the manufacturer name of the drug: GET
   http://localhost:8080/faersREST/webapi/manufacturername/MANUFACTURER_NAME
-- to find side effects of the specific drug by it's brand name: 
+- to find side effects of the specific drug by it's brand name: GET
   http://localhost:8080/faersREST/webapi/sideeffects/BRAND_NAME
+- to find side effects of the specific drug by it's brand name and from specified date: GET 
+  http://localhost:8080/faersREST/webapi/sideeffects/BRAND_NAME/DATE   //date must be in format YYYYMMDD
+- to chceck if given user is already registered: GET 
+  http://localhost:8080/faersREST/webapi/register/LOGIN notice: returns value=1 if user is registered and value=0 if not
+- to register new user: POST 
+  http://localhost:8080/faersREST/webapi/register
+  and HTTP request body should be like:
+  { "login": "LOGIN", "mail": "MAIL", "pass": "PASS" }
+- to log in by entering user login and password: POST 
+  http://localhost:8080/faersREST/webapi/login
+  and HTTP request body should be like:
+  { "login": "LOGIN", "pass": "PASS" } 
+  and result in raw format should be either string "True" if password is correct and "False" if it´s incorrect
+- to add preferred drug of given user to database: PUT 
+  http://localhost:8080/faersREST/webapi/preferreddrugs/USER_LOGIN/BRAND_NAME
+- to delete preferred drug of given user from database: DELETE 
+  http://localhost:8080/faersREST/webapi/preferreddrugs/USER_LOGIN/BRAND_NAME
+- to get list of preferred drugs of given user from database: GET 
+  http://localhost:8080/faersREST/webapi/preferreddrugs/USER_LOGIN
