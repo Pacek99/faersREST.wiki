@@ -16,13 +16,9 @@ Postup:
 
 1.Stiahnúť si tento Maven projekt.
 
-2.V priečinku projektu nájdeme súbor DaoFactory.java, otvoríme ho a prepíšeme v metódach:
- - getPostgresBrandNameDao()
- - getPostgresSubstanceNameDao()
- - getPostgresManufacturerNameDao()
- - getPostgresSideEffectsDao()
-
-v príkaze "dataSource.setPassword("0000");" parameter 0000 na svoje vlastné heslo do databázy.
+2.V priečinku projektu nájdeme súbor DaoFactory.java, otvoríme ho a prepíšeme konštruktore triedy absolútnu cestu
+  k súboru config.txt za Vašu aktuálnu absolútnu cestu. Následne v priečinku projektu takisto nájdeme aj súbor config.txt,
+  otvoríme ho a v prvom riadku prepíšeme "sql" na svoje vlastné heslo do databázy a uložíme. 
 
 3.Otvoriť príkazový riadok v priečinku projektu a použiť príkaz: mvn package
 
@@ -41,13 +37,37 @@ Po vykonaní všetkých bodov si môžeme overiť, či aplikácia funguje tým, 
 Je možné si overiť funkčnosť requestov REST služieb napr.cez Postman-a, alebo aj normálne v prehliadači .
 
 Requesty majú tvar:
-- pre nájdenie názvu lieku podľa časti názvu lieku: 
+- pre nájdenie názvu lieku podľa časti názvu lieku: GET
   http://localhost:8080/faersREST/webapi/brandnames/NAZOV_LIEKU
-- pre nájdenie názvu lieku podľa časti názvu účinnej látky lieku: 
+- pre nájdenie názvu lieku podľa časti názvu účinnej látky lieku: GET
   http://localhost:8080/faersREST/webapi/substancename/NAZOV_UCINNEJ_LATKY
-- pre nájdenie názvu lieku podľa časti názvu výrobcu lieku: 
+- pre nájdenie názvu lieku podľa časti názvu výrobcu lieku: GET
   http://localhost:8080/faersREST/webapi/manufacturername/NAZOV_VYROBCU
-- pre nájdenie vedľajších účinkov lieku podľa názvu lieku: 
+- pre nájdenie vedľajších účinkov lieku podľa názvu lieku: GET
   http://localhost:8080/faersREST/webapi/sideeffects/NAZOV_LIEKU
-
-
+- pre nájdenie vedľajších účinkov lieku podľa názvu lieku a od daného dátumu: GET
+  http://localhost:8080/faersREST/webapi/sideeffects/NAZOV_LIEKU/DATUM   //datum v tvare YYYYMMDD
+- pre overenie či je daný používateľ už zaregistrovaný: GET
+  http://localhost:8080/faersREST/webapi/register/LOGIN  pozn.: ak vráti value=1 tak je,zaregistrovaný, ak value=0 tak nie
+- pre zaregistrovanie nového používateľa: POST
+  http://localhost:8080/faersREST/webapi/register   
+  a do tela HTTP metódy dáme:  
+  {
+    "login": "LOGIN",
+    "mail": "MAIL",
+    "pass": "PASS"
+  }
+- pre prihlásenie sa pomocou loginu a hesla: POST
+  http://localhost:8080/faersREST/webapi/login      
+  a do tela HTTP metódy dáme:  
+  {
+    "login": "LOGIN",
+    "pass": "PASS"
+  }
+  a výsledok vráti v raw formáte ako string "True" ak je heslo správne a "False" ak je heslo nesprávne
+- pre pridanie preferovaného lieku daného používateľa do databázy: PUT
+  http://localhost:8080/faersREST/webapi/preferreddrugs/USER_LOGIN/NAZOV_LIEKU
+- pre zmazanie preferovaného lieku daného používateľa z databázy: DELETE
+  http://localhost:8080/faersREST/webapi/preferreddrugs/USER_LOGIN/NAZOV_LIEKU
+- pre zobrazenie zoznamu preferovaných liekov daného používateľa z databázy: GET
+  http://localhost:8080/faersREST/webapi/preferreddrugs/USER_LOGIN
