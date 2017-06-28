@@ -75,3 +75,6 @@ Requesty majú tvar:
   http://localhost:8080/faersREST/webapi/preferreddrugs/USER_LOGIN/NAZOV_LIEKU
 - pre zobrazenie zoznamu preferovaných liekov daného používateľa z databázy: GET
   http://localhost:8080/faersREST/webapi/preferreddrugs/USER_LOGIN
+- na prekontrolovanie prepojenia medzi REST a DB: GET
+  http://localhost:8080/faersREST/webapi/testmodules
+  vracia True aj spojenie funguje / False ak nie
