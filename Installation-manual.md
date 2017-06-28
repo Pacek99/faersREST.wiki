@@ -35,11 +35,16 @@ You can verify the functionality of REST service requests via Postman or normall
 
 Syntax of requests:
 - to find brand name by part of the name of the drug: GET
-  http://localhost:8080/faersREST/webapi/brandnames/DRUG_NAME
+  http://localhost:8080/faersREST/webapi/brandnames/BRAND_NAME
 - to find brand name by part of the name of active substance name of the drug: GET
   http://localhost:8080/faersREST/webapi/substancename/SUBSTANCE_NAME
 - to find brand name by part of the manufacturer name of the drug: GET
   http://localhost:8080/faersREST/webapi/manufacturername/MANUFACTURER_NAME
+- to filter drugs together by part of the name of the drug, part of the name of active substance name of the drug and
+  part of the manufacturer name of the drug: GET
+  http://localhost:8080/faersREST/webapi/filter/BRAND_NAME/SUBSTANCE_NAME/MANUFACTURER_NAME
+  notice: in case any of parameters is empty just insert "0" as parameter value for example: 
+  http://localhost:8080/faersREST/webapi/filter/0/SUBSTANCE_NAME/0
 - to find side effects of the specific drug by it's brand name: GET
   http://localhost:8080/faersREST/webapi/sideeffects/BRAND_NAME
 - to find side effects of the specific drug by it's brand name and from specified date: GET 
