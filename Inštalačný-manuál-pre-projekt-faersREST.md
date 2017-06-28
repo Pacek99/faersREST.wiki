@@ -43,6 +43,10 @@ Requesty majú tvar:
   http://localhost:8080/faersREST/webapi/substancename/NAZOV_UCINNEJ_LATKY
 - pre nájdenie názvu lieku podľa časti názvu výrobcu lieku: GET
   http://localhost:8080/faersREST/webapi/manufacturername/NAZOV_VYROBCU
+- pre filtrovanie liekov zároveň podľa časti názvu lieku, časti názvu účinnej látky lieku a časti názvu výrobcu lieku: GET
+  http://localhost:8080/faersREST/webapi/filter/NAZOV_LIEKU/NAZOV_UCINNEJ_LATKY/NAZOV_VYROBCU
+  pozn.: v prípade, že niektorý z údajov je prázdny, stačí namiesto neho napísať "0" napr.: 
+  http://localhost:8080/faersREST/webapi/filter/0/NAZOV_UCINNEJ_LATKY/0
 - pre nájdenie vedľajších účinkov lieku podľa názvu lieku: GET
   http://localhost:8080/faersREST/webapi/sideeffects/NAZOV_LIEKU
 - pre nájdenie vedľajších účinkov lieku podľa názvu lieku a od daného dátumu: GET
