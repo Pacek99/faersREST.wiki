@@ -66,3 +66,6 @@ Syntax of requests:
   http://localhost:8080/faersREST/webapi/preferreddrugs/USER_LOGIN/BRAND_NAME
 - to get list of preferred drugs of given user from database: GET 
   http://localhost:8080/faersREST/webapi/preferreddrugs/USER_LOGIN
+- to test connection between REST and database: GET
+  http://localhost:8080/faersREST/webapi/testmodules
+  returns True if connection is working / False if not
