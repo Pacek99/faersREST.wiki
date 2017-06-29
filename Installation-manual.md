@@ -34,6 +34,9 @@ It should display page with information text "Application faersREST is working!"
 You can verify the functionality of REST service requests via Postman or normally in browser.
 
 Syntax of requests:
+
+notice: in any request containing BRAND_NAME, SUBSTANCE_NAME or MANUFACTURER_NAME, in case that this argument consists of more than one word (or subword) separated by space character " ", then in request url you have to replace those space characters with "%20"
+
 - to find brand name by part of the name of the drug: GET
   http://localhost:8080/faersREST/webapi/brandnames/BRAND_NAME
 - to find brand name by part of the name of active substance name of the drug: GET
