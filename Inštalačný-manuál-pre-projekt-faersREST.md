@@ -37,6 +37,9 @@ Po vykonaní všetkých bodov si môžeme overiť, či aplikácia funguje tým, 
 Je možné si overiť funkčnosť requestov REST služieb napr.cez Postman-a, alebo aj normálne v prehliadači .
 
 Requesty majú tvar:
+
+poznámka: pri všetkých službách, kde sa vyskytuje NAZOV_LIEKU, NAZOV_UCINNEJ_LATKY alebo NAZOV_VYROBCU , v prípade že daný argument sa skladá z viacerých slov (resp. časti slov) oddelených medzerou tak pri písaní url je potrebné tieto medzery nahradiť "%20" 
+
 - pre nájdenie názvu lieku podľa časti názvu lieku: GET
   http://localhost:8080/faersREST/webapi/brandnames/NAZOV_LIEKU
 - pre nájdenie názvu lieku podľa časti názvu účinnej látky lieku: GET
